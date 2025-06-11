@@ -1,10 +1,10 @@
 export class CreateUserDto {
-
-email: string;
-name: string;
-password: string;
-address: string;
-phone: string;
-country?: string;
-city?: string;
+    
+  name: string;
+  email: string;
+  password: string;
+  phone?: number;
+  country?: string;
+  address?: string;
+  city?: string;
 }

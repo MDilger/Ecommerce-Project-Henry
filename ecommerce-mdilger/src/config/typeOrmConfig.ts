@@ -1,15 +1,19 @@
-import { TypeOrmModuleOptions } from '@nestjs/typeorm';
-import * as dotenv from 'dotenv';
+import {registerAs} from '@nestjs/config';
+import {config as dotenvconfig} from 'dotenv';
 
-dotenv.config();
+dotenvconfig( {path : '.env'});
 
-export const typeOrmConfig: TypeOrmModuleOptions = {
+ const config = {
   type: 'postgres',
   host: process.env.DB_HOST,
   port: process.env.DB_PORT ? parseInt(process.env.DB_PORT,10) : 5432,
   username: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
+  dropSchema: false,
   autoLoadEntities: true,
-  synchronize: false,
+  synchronize: true,
+  entities: ['dist/**/*.entity{.ts,.js}'],
 };
+
+export default registerAs ('typeorm', () => config);

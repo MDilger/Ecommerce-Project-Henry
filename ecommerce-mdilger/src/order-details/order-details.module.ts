@@ -1,9 +1,14 @@
 import { Module } from '@nestjs/common';
-import { OrderDetailsController } from './order-details.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { OrderDetail } from './entity/order-detail.entity';
 import { OrderDetailsService } from './order-details.service';
+import { OrderDetailsController } from './order-details.controller';
+import { Product } from 'src/products/entities/product.entity';
 
 @Module({
+  imports: [TypeOrmModule.forFeature([OrderDetail, Product])],
   controllers: [OrderDetailsController],
-  providers: [OrderDetailsService]
+  providers: [OrderDetailsService],
+  exports: [OrderDetailsService],
 })
 export class OrderDetailsModule {}

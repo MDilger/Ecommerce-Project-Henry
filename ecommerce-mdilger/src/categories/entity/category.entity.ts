@@ -5,9 +5,9 @@ import { Product } from '../../products/entities/product.entity';
 @Entity('categories')
 export class Category {
   @PrimaryGeneratedColumn('uuid')
-  id: number;
+  id: string;
 
-  @Column({ length: 50 })
+  @Column({ type:'varchar', length: 50, nullable: false, unique: true })
   name: string;
 
   @OneToMany(() => Product, (product) => product.category)

@@ -3,16 +3,14 @@ import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 @Injectable()
 export class AuthGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
-    const request = context.switchToHttp().getRequest();
-    const authHeader = request.headers['authorization'];
+    const req = context.switchToHttp().getRequest();
+    const auth = req.headers['authorization'];
 
-    if (!authHeader || !authHeader.startsWith('Basic ')) {
-      return false;
-    }
+    if (!auth || !auth.startsWith('Basic ')) return false;
 
-    const base64 = authHeader.replace('Basic ', '');
-    const [email, password] = base64.split(':');
+    const raw = auth.slice(6);
+    const [email, password] = raw.split(':');
 
-    return Boolean(email && password);
+    return !!email && !!password;
   }
 }

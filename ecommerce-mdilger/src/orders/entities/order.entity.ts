@@ -19,9 +19,9 @@ export class Order {
   date: Date;
 
   @ManyToOne(() => User, (user) => user.orders)
+  @JoinColumn({name: 'user_id'})
   user: User;
 
   @OneToOne(() => OrderDetail, (orderDetail) => orderDetail.order, { cascade: true })
-  @JoinColumn()
   orderDetail: OrderDetail;
 }

@@ -6,31 +6,34 @@ import {
 } from 'typeorm';
 import { Order } from '../../orders/entities/order.entity';
 
-@Entity()
+@Entity('users')
 export class User {
   @PrimaryGeneratedColumn('uuid')
-  id: number;
+  id: string;
 
-  @Column({ length: 50 })
+  @Column({ type: 'varchar',length: 50, nullable:false })
   name: string;
 
-  @Column({ length: 50, unique: true })
+  @Column({type: 'varchar',length: 50, nullable:false, unique: true })
   email: string;
 
-  @Column({ length: 20 })
+  @Column({ type: 'varchar',length: 100, nullable:false })
   password: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'bigint' })
   phone: number;
 
-  @Column({ length: 50, nullable: true })
+  @Column({ type: 'varchar', length: 50 })
   country: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ type: 'varchar', length: 50})
   address: string;
 
-  @Column({ length: 50, nullable: true })
+  @Column({ type: 'varchar', length: 50 })
   city: string;
+
+  @Column({type: 'boolean', default: false })
+  isAdmin: boolean;
 
   @OneToMany(() => Order, order => order.user)
   orders: Order[];

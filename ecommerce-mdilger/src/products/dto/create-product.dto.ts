@@ -3,6 +3,6 @@ export class CreateProductDto {
   description: string;
   price: number;
   stock: number;
-  category: string;
-  imgUrl: string;
+  imgUrl?: string;
+  categoryId: string;
 }

@@ -1,38 +1,65 @@
 import { Injectable } from '@nestjs/common';
-import { UsersRepository } from './users.repository';
 import { User } from './entities/users.entity';
+import { CreateUserDto } from './dto/create-user.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+
 
 @Injectable()
 export class UsersService {
-  constructor(private readonly usersRepository: UsersRepository) {
-  console.log('UsersRepository instance:', this.usersRepository);
+  constructor(
+    @InjectRepository(User)
+    private readonly userRepo: Repository<User>,
+  ) {}
+
+  async getUsers(page = 1, limit = 5): Promise<User[]> {
+    const skip = (page - 1) * limit;
+    return this.userRepo.find({
+      skip,
+      take: limit,
+      relations: ['orders'],
+    });
   }
 
-  getUsers(page: number, limit: number): Omit<User, 'password'>[] {
-    const users = this.usersRepository.getUsers(page, limit);
-    return users.map(({ password, ...rest }) => rest);
+  async getUserById(id: string): Promise<User> {
+    const user = await this.userRepo.findOne({
+      where: { id },
+      relations: ['orders'],
+    });
+
+    if (!user) throw new Error('Usuario no encontrado');
+
+    return user;
   }
 
-  getUserById(id: number): Omit<User, 'password'> | undefined {
-    const user = this.usersRepository.getUserById(id);
-    if (!user) return undefined;
-    const { password, ...rest } = user;
-    return rest;
+  async createUser(data: CreateUserDto): Promise<User> {
+    const userExists = await this.userRepo.findOne({
+      where: { email: data.email },
+    });
+
+    if (userExists) {
+      throw new Error('Email ya registrado');
+    }
+
+    const newUser = this.userRepo.create(data);
+    return this.userRepo.save(newUser);
   }
 
-  createUser(user: Omit<User, 'id'>): number {
-    return this.usersRepository.createUser(user);
+  async updateUser(id: string, updatedData: Partial<CreateUserDto>): Promise<User> {
+    const user = await this.getUserById(id);
+    Object.assign(user, updatedData);
+    return this.userRepo.save(user);
   }
 
-  updateUser(id: number, data: Partial<Omit<User, 'id'>>): number | null {
-    return this.usersRepository.updateUser(id, data);
+  async deleteUser(id: string): Promise<void> {
+    const result = await this.userRepo.delete(id);
+
+    if (result.affected === 0) {
+      throw new Error('Usuario no encontrado');
+    }
   }
 
-  deleteUser(id: number): number | null {
-    return this.usersRepository.deleteUser(id);
-  }
-
-  findByEmail(email: string): User | undefined {
-    return this.usersRepository.findByEmail(email);
+  async findByEmail(email: string): Promise<User | null> {
+    return this.userRepo.findOne({ where: { email } });
   }
 }

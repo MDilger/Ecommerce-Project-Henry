@@ -14,7 +14,7 @@ export class UsersController {
   }
 
   @Get(':id')
-  getUserById(@Param('id') id: number): Promise<User> {
+  getUserById(@Param('id') id: string): Promise<User> {
     return this.usersService.getUserById(id);
   }
 
@@ -24,12 +24,12 @@ export class UsersController {
   }
 
   @Put(':id')
-  updateUser(@Param('id') id: number, @Body() data: Partial<CreateUserDto>): Promise<User> {
+  updateUser(@Param('id') id: string, @Body() data: Partial<CreateUserDto>): Promise<User> {
     return this.usersService.updateUser(id, data);
   }
 
   @Delete(':id')
-  async deleteUser(@Param('id') id: number): Promise<{ message: string }> {
+  async deleteUser(@Param('id') id: string): Promise<{ message: string }> {
     await this.usersService.deleteUser(id);
     return { message: 'Usuario eliminado correctamente' };
   }

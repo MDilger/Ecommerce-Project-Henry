@@ -20,9 +20,10 @@ export class OrderDetail {
   price: number;
 
   @OneToOne(() => Order, (order) => order.orderDetail)
+  @JoinColumn({name: 'order_id'})
   order: Order;
 
-  @ManyToMany(() => Product, (product) => product.orderDetails)
-  @JoinTable()
+  @ManyToMany(() => Product)
+  @JoinTable({name: 'ORDER_DETAILS_PRODUCTS'})
   products: Product[];
 }

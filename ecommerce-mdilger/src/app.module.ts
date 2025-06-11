@@ -5,14 +5,25 @@ import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { ProductsModule } from './products/products.module';
 import { LoggerMiddleware } from './middlewares/logger.middleware';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { typeOrmConfig } from './config/typeOrmConfig';
 import { CategoriesModule } from './categories/categories.module';
 import { OrdersModule } from './orders/orders.module';
 import { OrderDetailsModule } from './order-details/order-details.module';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import typeorm from './config/typeOrmConfig'
+import { TypeOrmModule } from '@nestjs/typeorm';
 
 @Module({
-  imports: [ TypeOrmModule.forRoot(typeOrmConfig),UsersModule, ProductsModule, AuthModule, CategoriesModule, OrdersModule, OrderDetailsModule],
+  imports: [ ConfigModule.forRoot({ isGlobal:true, load: [typeorm]}),
+  TypeOrmModule.forRootAsync({
+    inject:[ConfigService],
+    useFactory: (config: ConfigService) => config.get('typeorm')!,
+  }),
+    UsersModule, 
+    ProductsModule, 
+    AuthModule, 
+    CategoriesModule, 
+    OrdersModule, 
+    OrderDetailsModule],
   controllers: [AppController],
   providers: [AppService],
 })
