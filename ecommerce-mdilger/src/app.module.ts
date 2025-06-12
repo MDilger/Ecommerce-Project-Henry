@@ -7,7 +7,7 @@ import { ProductsModule } from './products/products.module';
 import { LoggerMiddleware } from './middlewares/logger.middleware';
 import { CategoriesModule } from './categories/categories.module';
 import { OrdersModule } from './orders/orders.module';
-import { OrderDetailsModule } from './order-details/order-details.module';
+// import { OrderDetailsModule } from './order-details/order-details.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import typeorm from './config/typeOrmConfig'
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -22,8 +22,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
     ProductsModule, 
     AuthModule, 
     CategoriesModule, 
-    OrdersModule, 
-    OrderDetailsModule],
+    OrdersModule],
   controllers: [AppController],
   providers: [AppService],
 })

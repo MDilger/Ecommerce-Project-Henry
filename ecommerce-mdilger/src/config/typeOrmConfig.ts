@@ -1,5 +1,6 @@
 import {registerAs} from '@nestjs/config';
 import {config as dotenvconfig} from 'dotenv';
+import { DataSource, DataSourceOptions } from 'typeorm';
 
 dotenvconfig( {path : '.env'});
 
@@ -14,6 +15,8 @@ dotenvconfig( {path : '.env'});
   autoLoadEntities: true,
   synchronize: true,
   entities: ['dist/**/*.entity{.ts,.js}'],
+  migrations: ['dist/migrations/*{.ts,.js}'],
 };
 
 export default registerAs ('typeorm', () => config);
+export const connectionSource = new DataSource(config as DataSourceOptions);

@@ -1,8 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { User } from './entities/users.entity';
 import { CreateUserDto } from './dto/create-user.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { NotFoundError } from 'rxjs';
 
 
 @Injectable()
@@ -27,7 +28,9 @@ export class UsersService {
       relations: ['orders'],
     });
 
-    if (!user) throw new Error('Usuario no encontrado');
+    if (!user){
+     throw new NotFoundException('Usuario no encontrado');
+    }  
 
     return user;
   }
@@ -38,7 +41,7 @@ export class UsersService {
     });
 
     if (userExists) {
-      throw new Error('Email ya registrado');
+      throw new BadRequestException("Usuario ya registrado");
     }
 
     const newUser = this.userRepo.create(data);
@@ -55,7 +58,7 @@ export class UsersService {
     const result = await this.userRepo.delete(id);
 
     if (result.affected === 0) {
-      throw new Error('Usuario no encontrado');
+      throw new NotFoundException('Usuario no encontrado');
     }
   }
 

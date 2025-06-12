@@ -51,4 +51,18 @@ export class OrdersService {
   });
 
   return fullOrder!;
-}}
+}
+
+async getOrder(id: string) {
+  const order: Order |null = await this.orderRepo.findOne({
+    where: {id},
+    relations: { orderDetail: {products: true,},
+  },
+  });
+  
+  if (!order){
+    throw new NotFoundException('Orden no encontrada');
+  }
+  return order;
+}
+}

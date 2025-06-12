@@ -13,9 +13,9 @@ export class OrdersController {
     return this.ordersService.addOrder(userId, product);
   }
 
-  // @Get(':id')
-  // getOrder(@Param('id') id: string) {
-  //   return this.ordersService.getOrder(id);
-  // }
+  @Get(':id')
+  getOrder(@Param('id') id: string) {
+    return this.ordersService.getOrder(id);
+  }
 }
 
