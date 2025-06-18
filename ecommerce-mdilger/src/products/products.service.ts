@@ -52,10 +52,7 @@ export class ProductsService {
       });
 
     await this.productRepo.upsert([newProduct], ['name']);
-    // const savedProduct = await this.productRepo.findOne({ where: { name: prod.name }, relations: ['category'] });
-    // if (savedProduct) {
-    //   result.push(savedProduct);
-    // }
+    
   }
 
   return 'Productos agragados';
