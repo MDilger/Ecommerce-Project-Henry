@@ -19,8 +19,8 @@ export class UsersController {
   }
 
   @Post()
-  createUser(@Body() data: CreateUserDto): Promise<User> {
-    return this.usersService.createUser(data);
+  createUser(@Body() user: CreateUserDto): Promise<User> {
+    return this.usersService.createUser(user);
   }
 
   @Put(':id')

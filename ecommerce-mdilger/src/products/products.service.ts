@@ -31,8 +31,8 @@ export class ProductsService {
     return product;
   }
 
-  async seedProducts(): Promise<Product[]> {
-  const result: Product[] = [];
+  async seedProducts(): Promise<string> {
+
 
   for (const prod of data) {
     const category = await this.categoryRepo.findOne({ where: { name: prod.category } });
@@ -49,15 +49,16 @@ export class ProductsService {
         stock: prod.stock,
         imgUrl: prod.imgUrl,
         category: category,
+    
       });
 
     await this.productRepo.upsert([newProduct], ['name']);
-    const savedProduct = await this.productRepo.findOne({ where: { name: prod.name }, relations: ['category'] });
-    if (savedProduct) {
-      result.push(savedProduct);
-    }
+    // const savedProduct = await this.productRepo.findOne({ where: { name: prod.name }, relations: ['category'] });
+    // if (savedProduct) {
+    //   result.push(savedProduct);
+    // }
   }
 
-  return result;
+  return 'Productos agragados';
 }
 };

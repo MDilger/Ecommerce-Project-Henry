@@ -8,9 +8,9 @@ export class OrdersController {
   constructor(private readonly ordersService: OrdersService) {}
 
  @Post()
-  addOrder(@Body() body: any) {
-    const { userId, product } = body;
-    return this.ordersService.addOrder(userId, product);
+  addOrder(@Body() CreateOrderDto: CreateOrderDto) {
+    const { userId, products } = CreateOrderDto;
+    return this.ordersService.addOrder(userId, products);
   }
 
   @Get(':id')

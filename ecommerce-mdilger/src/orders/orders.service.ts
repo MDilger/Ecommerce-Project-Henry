@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, InternalServerErrorException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Order } from './entities/order.entity';
@@ -16,6 +16,7 @@ export class OrdersService {
   ) {}
 
   async addOrder(userId: string, products: Partial<Product>[]): Promise<Order> {
+      try {
   const user = await this.userRepo.findOne({ where: { id: userId } });
   if (!user) throw new NotFoundException('Usuario no encontrado');
 
@@ -29,11 +30,17 @@ export class OrdersService {
     throw new NotFoundException('No hay productos disponibles');
   }
 
-  const total = availableProducts.reduce((sum, prod) => sum + Number(prod.price), 0);
+  const total = parseFloat(availableProducts.reduce((sum, prod) => sum + Number(prod.price), 0).toFixed(2)
+);
 
   for (const product of availableProducts) {
     product.stock -= 1;
+    
+    // console.log('Guardando producto con nuevo stock:', product.id, product.stock);
     await this.productRepo.save(product);
+    // const updated = await this.productRepo.findOne({ where: { id: product.id } });
+   
+    // console.log('Producto después de guardar:', updated);
   }
 
   const detail = this.detailRepo.create({
@@ -42,16 +49,22 @@ export class OrdersService {
   });
   await this.detailRepo.save(detail);
 
-  const order = this.orderRepo.create({ user, orderDetail: detail });
+  const today = new Date();
+  const order = this.orderRepo.create({ user, orderDetail: detail, date: today });
   await this.orderRepo.save(order);
 
   const fullOrder = await this.orderRepo.findOne({
     where: { id: order.id },
-    relations: ['userid', 'orderDetail', 'orderDetail.products'],
+    relations: ['user', 'orderDetail', 'orderDetail.products'],
   });
 
   return fullOrder!;
 }
+ catch (error) {
+    console.error('Error en addOrder:', error);
+    throw new InternalServerErrorException('Error al crear la orden');
+  }
+};
 
 async getOrder(id: string) {
   const order: Order |null = await this.orderRepo.findOne({

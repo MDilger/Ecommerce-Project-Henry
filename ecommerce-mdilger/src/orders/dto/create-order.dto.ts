@@ -8,5 +8,5 @@ userId: string;
 
 @IsArray()
 @ArrayNotEmpty()
-products:Partial<Product []>;
+products:Partial<Product>[];
 }

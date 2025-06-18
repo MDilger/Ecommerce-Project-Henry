@@ -16,7 +16,7 @@ export class CategoriesService {
   const existingCategoryNames =  Array.from(existingCategories);
   const uniqueCategories = existingCategoryNames.map((category) => ({name: category}));
    await this.categoryRepo.upsert(uniqueCategories, ['name']);
-return  'Se agrega una categoria';
+  return  'Se agrega una categoria';
 }
   
   async getCategories() {
