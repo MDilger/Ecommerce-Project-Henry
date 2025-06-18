@@ -16,7 +16,7 @@ export class OrdersService {
   ) {}
 
   async addOrder(userId: string, products: Partial<Product>[]): Promise<Order> {
-      try {
+      // try {
   const user = await this.userRepo.findOne({ where: { id: userId } });
   if (!user) throw new NotFoundException('Usuario no encontrado');
 
@@ -59,11 +59,11 @@ export class OrdersService {
   });
 
   return fullOrder!;
-}
- catch (error) {
-    console.error('Error en addOrder:', error);
-    throw new InternalServerErrorException('Error al crear la orden');
-  }
+// }
+//  catch (error) {
+//     console.error('Error en addOrder:', error);
+//     throw new InternalServerErrorException('Error al crear la orden');
+//   }
 };
 
 async getOrder(id: string) {

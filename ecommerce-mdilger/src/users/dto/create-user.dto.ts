@@ -1,3 +1,4 @@
+import { PartialType } from "@nestjs/mapped-types";
 import { IsEmail, IsEmpty, IsNotEmpty, IsNumber, IsString, Matches, MaxLength, MinLength } from "class-validator";
 
 export class CreateUserDto {
@@ -11,7 +12,10 @@ export class CreateUserDto {
 
   @MinLength(8)
   @MaxLength(15)
-  
+  @Matches(/^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_\-+=\[\]{};':"\\|,.<>/?]).+$/, {
+    message:
+      'La contraseña debe tener al menos una mayúscula, un número y un carácter especial',
+  })
   password: string;
 
   @IsNotEmpty()
@@ -39,3 +43,5 @@ export class CreateUserDto {
   @IsEmpty()
   isAdmin?:boolean;
 }
+
+export class LoginDto extends PartialType(CreateUserDto) {};

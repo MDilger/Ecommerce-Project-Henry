@@ -37,10 +37,9 @@ export class ProductsService {
   for (const prod of data) {
     const category = await this.categoryRepo.findOne({ where: { name: prod.category } });
 
-    if (!category) {
-      console.warn(`❗ Categoría no encontrada: ${prod.category}`);
-      continue; 
-    }
+    if (!category) 
+     throw new NotFoundException(`Categoría no encontrada: ${prod.category}`);
+    
 
       const newProduct = this.productRepo.create({
         name: prod.name,
