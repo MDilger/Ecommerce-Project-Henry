@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Product } from './entities/product.entity';
 import { Category } from 'src/categories/entity/category.entity';
-import productsData from '../data/data.json';
+import data from '../data/data.json';
 
 
 @Injectable()
@@ -31,35 +31,33 @@ export class ProductsService {
     return product;
   }
 
-  async seedProducts() {
-    const result: Product[] = [];
+  async seedProducts(): Promise<Product[]> {
+  const result: Product[] = [];
 
-    for (const prod of productsData) {
- 
-      const category = await this.categoryRepo.findOne({
-        where: { name: prod.category },
-      });
+  for (const prod of data) {
+    const category = await this.categoryRepo.findOne({ where: { name: prod.category } });
 
-      if (!category) {
-        console.warn(`❗ Categoría no encontrada: ${prod.category}`);
-        continue;
-      }
-
-      const exists = await this.productRepo.findOne({
-        where: { name: prod.name },
-      });
-
-      if (!exists) {
-        const newProduct = this.productRepo.create({
-          ...prod,
-          category: category,
-        });
-
-        await this.productRepo.save(newProduct);
-        result.push(newProduct);
-      }
+    if (!category) {
+      console.warn(`❗ Categoría no encontrada: ${prod.category}`);
+      continue; 
     }
 
-    return result;
+      const newProduct = this.productRepo.create({
+        name: prod.name,
+        description: prod.description,
+        price: prod.price,
+        stock: prod.stock,
+        imgUrl: prod.imgUrl,
+        category: category,
+      });
+
+    await this.productRepo.upsert([newProduct], ['name']);
+    const savedProduct = await this.productRepo.findOne({ where: { name: prod.name }, relations: ['category'] });
+    if (savedProduct) {
+      result.push(savedProduct);
+    }
   }
+
+  return result;
 }
+};

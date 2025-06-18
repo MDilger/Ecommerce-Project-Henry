@@ -4,6 +4,7 @@
       "description": "The best smartphone in the world",
       "price": 199.99,
       "stock": 12,
+      "imgUrl": "https://m.media-amazon.com/images/I/61nzbNdA7hL.jpg",
       "category": "smartphone"
     },
     {

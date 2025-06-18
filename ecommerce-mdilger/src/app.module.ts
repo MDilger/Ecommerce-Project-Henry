@@ -7,11 +7,9 @@ import { ProductsModule } from './products/products.module';
 import { LoggerMiddleware } from './middlewares/logger.middleware';
 import { CategoriesModule } from './categories/categories.module';
 import { OrdersModule } from './orders/orders.module';
-// import { OrderDetailsModule } from './order-details/order-details.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import typeorm from './config/typeOrmConfig'
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { FileUploadModule } from './file-upload/file-upload.module';
 
 @Module({
   imports: [ ConfigModule.forRoot({ isGlobal:true, load: [typeorm]}),
@@ -23,7 +21,7 @@ import { FileUploadModule } from './file-upload/file-upload.module';
     ProductsModule, 
     AuthModule, 
     CategoriesModule, 
-    OrdersModule, FileUploadModule],
+    OrdersModule],
   controllers: [AppController],
   providers: [AppService],
 })

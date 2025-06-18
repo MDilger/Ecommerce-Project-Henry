@@ -26,7 +26,7 @@ export class User {
   @Column({ type: 'varchar', length: 50 })
   country: string;
 
-  @Column({ type: 'varchar', length: 50})
+  @Column({ type: 'text'})
   address: string;
 
   @Column({ type: 'varchar', length: 50 })
