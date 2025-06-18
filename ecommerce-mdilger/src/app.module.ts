@@ -11,6 +11,7 @@ import { OrdersModule } from './orders/orders.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import typeorm from './config/typeOrmConfig'
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { FileUploadModule } from './file-upload/file-upload.module';
 
 @Module({
   imports: [ ConfigModule.forRoot({ isGlobal:true, load: [typeorm]}),
@@ -22,7 +23,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
     ProductsModule, 
     AuthModule, 
     CategoriesModule, 
-    OrdersModule],
+    OrdersModule, FileUploadModule],
   controllers: [AppController],
   providers: [AppService],
 })

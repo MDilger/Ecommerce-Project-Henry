@@ -4,7 +4,7 @@ import { Repository } from 'typeorm';
 import { Order } from './entities/order.entity';
 import { User } from '../users/entities/users.entity';
 import { Product } from '../products/entities/product.entity';
-import { OrderDetail } from '../order-details/entity/order-detail.entity';
+import { OrderDetail } from './entities/order-detail.entity';
 
 @Injectable()
 export class OrdersService {

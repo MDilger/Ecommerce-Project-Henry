@@ -1,6 +1,5 @@
 import { Controller, Get, Post, Body, Param, ParseUUIDPipe } from '@nestjs/common';
 import { ProductsService } from './products.service';
-import { CreateProductDto } from './dto/create-product.dto';
 
 @Controller('products')
 export class ProductsController {
@@ -15,9 +14,12 @@ export class ProductsController {
   getOne(@Param('id', ParseUUIDPipe) id: string) {
     return this.productsService.getProductById(id);
   }
-
- @Post()
-create(@Body() dto: CreateProductDto) {
-  return this.productsService.createProduct(dto);
-}
+//  @Post()
+// create(@Body() dto: CreateProductDto) {
+//   return this.productsService.createProduct(dto);
+// }
+@Post('seeder')
+  seedProducts() {
+    return this.productsService.seedProducts();
+  }
 }

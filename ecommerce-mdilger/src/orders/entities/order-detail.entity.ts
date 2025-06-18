@@ -7,7 +7,7 @@ import {
   ManyToMany,
   JoinTable,
 } from 'typeorm';
-import { Order } from '../../orders/entities/order.entity';
+import { Order } from './order.entity';
 import { Product } from '../../products/entities/product.entity';
 
 @Entity('order_details')

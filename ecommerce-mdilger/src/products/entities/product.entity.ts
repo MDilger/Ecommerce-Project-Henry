@@ -4,9 +4,10 @@ import {
   Column,
   ManyToOne,
   ManyToMany,
+  JoinColumn
 } from 'typeorm';
 import { Category } from 'src/categories/entity/category.entity';
-import { OrderDetail } from 'src/order-details/entity/order-detail.entity';
+import { OrderDetail } from 'src/orders/entities/order-detail.entity';
 
 
 @Entity('products')
@@ -31,6 +32,7 @@ export class Product {
   imgUrl?: string;
 
   @ManyToOne(() => Category, (category) => category.products)
+  @JoinColumn({ name: 'category_id' })
   category: Category;
 
   @ManyToMany(() => OrderDetail, (orderDetail) => orderDetail.products)

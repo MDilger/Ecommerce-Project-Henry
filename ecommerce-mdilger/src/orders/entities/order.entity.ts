@@ -7,7 +7,7 @@ import {
   JoinColumn,
 } from 'typeorm';
 import { User } from '../../users/entities/users.entity';
-import { OrderDetail } from '../../order-details/entity/order-detail.entity';
+import { OrderDetail } from './order-detail.entity';
 
 @Entity('orders')
 
