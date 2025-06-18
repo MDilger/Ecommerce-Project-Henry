@@ -18,6 +18,14 @@ export class FileUploadService {
             throw new NotFoundException("Producto no encontrado")
         }
         const uploadResponse = await this.fileUpLoadRepository.uploadImage(file);
+
+        await this.productRepository.update(productId, {
+            imgUrl: uploadResponse.url,
+        })
+
+        const updateProduct = await this.productRepository.findOneBy({
+            id: productId,
+        });
         return uploadResponse;
 
     }

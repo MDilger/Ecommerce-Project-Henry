@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import * as toStream from 'buffer-to-stream';
+import toStream from 'buffer-to-stream';
 import { v2 as cloudinary, UploadApiResponse } from "cloudinary";
 
 
