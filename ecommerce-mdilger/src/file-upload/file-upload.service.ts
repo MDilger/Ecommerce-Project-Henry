@@ -26,7 +26,7 @@ export class FileUploadService {
         const updateProduct = await this.productRepository.findOneBy({
             id: productId,
         });
-        return uploadResponse;
+        return updateProduct;
 
     }
 }

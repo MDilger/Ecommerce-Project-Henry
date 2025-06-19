@@ -10,6 +10,7 @@ export class CreateUserDto {
   @IsEmail()
   email: string;
 
+  @IsNotEmpty()
   @MinLength(8)
   @MaxLength(15)
   @Matches(/^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_\-+=\[\]{};':"\\|,.<>/?]).+$/, {
@@ -44,4 +45,17 @@ export class CreateUserDto {
   isAdmin?:boolean;
 }
 
-export class LoginDto extends PartialType(CreateUserDto) {};
+export class LoginDto {
+  @IsNotEmpty()
+  @IsEmail()
+  email: string;
+
+  @IsNotEmpty()
+  @MinLength(8)
+  @MaxLength(15)
+  @Matches(/^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_\-+=\[\]{};':"\\|,.<>/?]).+$/, {
+    message:
+      'La contraseña debe tener al menos una mayúscula, un número y un carácter especial',
+  })
+  password: string;
+}

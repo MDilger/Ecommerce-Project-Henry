@@ -1,16 +1,33 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
+import { Request } from 'express';
+import { Observable } from 'rxjs';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
-  canActivate(context: ExecutionContext): boolean {
-    const req = context.switchToHttp().getRequest();
-    const auth = req.headers['authorization'];
+  constructor(private readonly jwtService: JwtService) {}
+  canActivate(context: ExecutionContext): boolean | Promise<boolean>| Observable<boolean> {
 
-    if (!auth || !auth.startsWith('Basic ')) return false;
+    const req:  Request = context.switchToHttp().getRequest();
+    const auth = req.headers.authorization;
 
-    const raw = auth.slice(6);
-    const [email, password] = raw.split(':');
+    if (!auth) return false;
 
-    return !!email && !!password;
+    const token = auth.split(' ')[1];
+
+    if(!token) return false;
+
+try {
+    const secret = process.env.JWT_SECRET;
+    const playload = this.jwtService.verify(token, {secret});
+
+   
+    playload.exp = new Date(playload.exp*1000);
+    playload.iat = new Date(playload.iat*1000);
+    
+    return true;
+    } catch (error) {
+    return false;
   }
 }
+  }

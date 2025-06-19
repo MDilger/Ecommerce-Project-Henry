@@ -34,18 +34,18 @@ export class UsersService {
     return user;
   }
 
-  async createUser(user: CreateUserDto): Promise<User> {
-    const userExists = await this.userRepo.findOne({
-      where: { email: user.email },
-    });
+  // async createUser(user: CreateUserDto): Promise<User> {
+  //   const userExists = await this.userRepo.findOne({
+  //     where: { email: user.email },
+  //   });
 
-    if (userExists) {
-      throw new BadRequestException("Usuario ya registrado");
-    }
+  //   if (userExists) {
+  //     throw new BadRequestException("Usuario ya registrado");
+  //   }
 
-    const newUser = this.userRepo.create(user);
-    return this.userRepo.save(newUser);
-  }
+  //   const newUser = this.userRepo.create(user);
+  //   return this.userRepo.save(newUser);
+  // }
 
   async updateUser(id: string, updatedData: Partial<CreateUserDto>): Promise<User> {
     const user = await this.getUserById(id);

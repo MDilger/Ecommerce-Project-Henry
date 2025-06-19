@@ -11,6 +11,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import typeorm from './config/typeOrmConfig'
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { FileUploadModule } from './file-upload/file-upload.module';
+import { JwtModule } from '@nestjs/jwt';
 
 @Module({
   imports: [ ConfigModule.forRoot({ isGlobal:true, load: [typeorm]}),
@@ -18,6 +19,11 @@ import { FileUploadModule } from './file-upload/file-upload.module';
     inject:[ConfigService],
     useFactory: (config: ConfigService) => config.get('typeorm')!,
   }),
+    JwtModule.register({
+      global: true,
+      signOptions: {expiresIn: "60m"},
+      secret: process.env.JWT_SECRET,
+    }),
     UsersModule, 
     ProductsModule, 
     AuthModule, 

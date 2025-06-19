@@ -1,20 +1,22 @@
-import { Controller, Post, Body } from '@nestjs/common';
+import { Controller, Post, Body, UseInterceptors } from '@nestjs/common';
 import { UsersService } from '../users/users.service';
+import { CreateUserDto, LoginDto } from 'src/users/dto/create-user.dto';
+import { User } from 'src/users/entities/users.entity';
+import { AuthService } from './auth.service';
+import { ExcludePasswordInterceptor } from 'src/interceptors/exclude-password.interceptor';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly usersService: UsersService) {}
+  constructor(private readonly authService: AuthService) {}
 
   @Post('signin')
-  async signin(@Body() body: { email: string; password: string }) {
-    const { email, password } = body;
-    if (!email || !password) return 'Email and password are required';
-
-    const user = await this.usersService.findByEmail(email);
-    if (!user || user.password !== password) {
-      return 'Email o password incorrectos';
+  signin(@Body() credentials: LoginDto) {
+  return this.authService.signin(credentials);
     }
 
-    return 'Login exitoso';
-  }
+  @Post('signup')
+  @UseInterceptors(ExcludePasswordInterceptor)
+    createUser(@Body() user: CreateUserDto): Promise<User> {
+      return this.authService.createUser(user);
+    }
 }
