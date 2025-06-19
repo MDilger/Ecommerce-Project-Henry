@@ -1,9 +1,8 @@
 import { Controller, Post, Body, UseInterceptors } from '@nestjs/common';
-import { UsersService } from '../users/users.service';
 import { CreateUserDto, LoginDto } from 'src/users/dto/create-user.dto';
 import { User } from 'src/users/entities/users.entity';
 import { AuthService } from './auth.service';
-import { ExcludePasswordInterceptor } from 'src/interceptors/exclude-password.interceptor';
+import { ExcludePasswordInterceptor } from 'src/common/exclude-password.interceptor';
 
 @Controller('auth')
 export class AuthController {

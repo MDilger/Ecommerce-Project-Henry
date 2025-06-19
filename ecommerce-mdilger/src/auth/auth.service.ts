@@ -14,6 +14,7 @@ export class AuthService {
         private readonly userRepo: Repository<User>,
         private readonly jwtService: JwtService,
       ) {}
+      
       async createUser(user: CreateUserDto): Promise<User> {
         const userExists = await this.userRepo.findOne({
           where: { email: user.email },
@@ -30,7 +31,7 @@ export class AuthService {
         return this.userRepo.save(newUser);
       }
     
-      async signin(credentials: LoginDto) {
+    async signin(credentials: LoginDto) {
     const user: User | null = await this.userRepo.findOneBy({ email: credentials.email });
 
     if (!user || !user.password) 
