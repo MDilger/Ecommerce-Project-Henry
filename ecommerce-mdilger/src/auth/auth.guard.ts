@@ -1,4 +1,4 @@
-import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
+import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { Observable } from 'rxjs';
 import { Role } from 'src/roles/roles.enum';
@@ -11,11 +11,13 @@ export class AuthGuard implements CanActivate {
     const request = context.switchToHttp().getRequest();
     const auth = request.headers.authorization;
 
-    if (!auth) return false;
+    if (!auth)  throw new UnauthorizedException('Falta el token de autorización');
 
     const token = auth.split(' ')[1];
 
-    if(!token) return false;
+    if (!token) {
+      throw new UnauthorizedException('Token no proporcionado');
+    }
     
     const secret = process.env.JWT_SECRET;
 
@@ -23,6 +25,8 @@ export class AuthGuard implements CanActivate {
   try {
     
     const user = this.jwtService.verify(token, {secret});
+
+    
     if(user.isAdmin) {
       user.roles = [Role.Admin];
     }else{
@@ -36,7 +40,9 @@ console.log(user);
     return true;
     } catch (error) {
       console.log(error);
-    return false;
+    throw new UnauthorizedException('Token inválido o expirado');
   }
 }
   }
+
+
