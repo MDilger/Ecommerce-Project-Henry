@@ -1,6 +1,8 @@
 import { Controller, UploadedFile, Post, UseInterceptors, Param, ParseFilePipe, MaxFileSizeValidator, FileTypeValidator } from '@nestjs/common';
 import { FileUploadService } from './file-upload.service';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { Roles } from 'src/decorators/roles.decorator';
+import { Role } from 'src/roles/roles.enum';
 
 @Controller('files')
 export class FileUploadController {
@@ -8,6 +10,7 @@ export class FileUploadController {
 
 
 @Post('uploadImage/:productId')
+@Roles(Role.Admin)
 @UseInterceptors(FileInterceptor('file'))
 uploadImage(@UploadedFile( new ParseFilePipe ({
    validators: [ 

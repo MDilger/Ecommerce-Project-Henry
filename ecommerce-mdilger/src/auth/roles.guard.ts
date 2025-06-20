@@ -18,8 +18,12 @@ export class RolesGuard implements CanActivate {
     ]);
 
 const user = request.user;
-  
-  return requiredRoles.some((role) => user.roles.includes(role));
-  
+ 
+  const hasRole= requiredRoles.some((role) => user.roles.includes(role));
+   if (!hasRole) {
+      throw new ForbiddenException('No tiene permiso para acceder a esta ruta');
+    }
+
+    return true;
 }
 }
