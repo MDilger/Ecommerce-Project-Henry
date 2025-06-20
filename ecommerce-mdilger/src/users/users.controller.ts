@@ -10,9 +10,9 @@ import { Role } from 'src/roles/roles.enum';
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
-
-  @Roles(Role.Admin)  
+  
   @Get()
+  @Roles(Role.Admin) 
   @UseGuards(AuthGuard, RolesGuard)
   getUsers(@Query('page') page = '1', @Query('limit') limit = '5'): Promise<User[]> {
     return this.usersService.getUsers(+page, +limit);

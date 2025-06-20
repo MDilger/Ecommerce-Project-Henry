@@ -1,4 +1,4 @@
-import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
+import { CanActivate, ExecutionContext, Injectable, ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Observable } from 'rxjs';
 import { Role } from 'src/roles/roles.enum';
@@ -11,12 +11,15 @@ export class RolesGuard implements CanActivate {
   ): boolean | Promise<boolean> | Observable<boolean> {
    
    const request =context.switchToHttp().getRequest();
+   
    const requiredRoles = this.reflector.getAllAndOverride<Role[]>('roles', [
       context.getHandler(),
       context.getClass(),
     ]);
-   const userType= request.playload;
 
-    return true;
-  }
+const user = request.user;
+  
+  return requiredRoles.some((role) => user.roles.includes(role));
+  
+}
 }
