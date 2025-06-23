@@ -1,4 +1,4 @@
-import { Controller, Get} from '@nestjs/common';
+import { Controller, Get, NotFoundException, Param} from '@nestjs/common';
 import { CategoriesService } from './categories.service';
 
 @Controller('categories')
@@ -14,5 +14,13 @@ export class CategoriesController {
   @Get()
   getCategories() {
     return this.categoriesService.getCategories();
+  }
+  @Get(':id')
+  async getCategoryById(@Param('id') id: string) {
+    const category = await this.categoriesService.getCategoryById(id);
+    if (!category) {
+      throw new NotFoundException(`Category with id ${id} not found`);
+    }
+    return category;
   }
 }

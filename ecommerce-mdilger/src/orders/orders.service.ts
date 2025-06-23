@@ -96,4 +96,12 @@ async getOrder(orderId: string, user: { id: string; isAdmin: boolean }) {
 
   return order;
 }
+async getOrders(page = 1, limit = 5): Promise<Order[]> {
+    const skip = (page - 1) * limit;
+    return this.orderRepo.find({
+      skip,
+      take: limit,
+      relations: ['user','orderDetail'],
+    });
+  }
 }

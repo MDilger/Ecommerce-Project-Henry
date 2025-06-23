@@ -22,5 +22,10 @@ export class CategoriesService {
   async getCategories() {
     return this.categoryRepo.find();
   }
+
+  async getCategoryById(id: string): Promise<Category | null> {
+    return await this.categoryRepo.findOne({ where: { id } });
+  }
 };
+
 
