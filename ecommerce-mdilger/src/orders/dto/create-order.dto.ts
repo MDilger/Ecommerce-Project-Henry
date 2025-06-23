@@ -12,10 +12,10 @@ userId: string;
 
 @ApiProperty({
     example: [
-      { id: '1a2b3c', quantity: 2 },
-      { id: '4d5e6f', quantity: 1 },
+      { id: '1a2b3c'},
+      { id: '4d5e6f'},
     ],
-    description: 'Lista de productos con cantidades (parcial)',
+    description: 'Lista de productos',
     type: [Object],
   })
 @IsArray()

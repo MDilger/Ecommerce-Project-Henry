@@ -31,10 +31,13 @@ export class ProductsService {
     return product;
   }
 
-  async seedProducts(): Promise<string> {
+  async seedProducts(page = 1, limit = 5): Promise<string> {
 
+  const start = (page - 1) * limit;
+  const end = start + limit;
 
-  for (const prod of data) {
+  const productsToSeed = data.slice(start, end);
+  for (const prod of productsToSeed) {
     const category = await this.categoryRepo.findOne({ where: { name: prod.category } });
 
     if (!category) 

@@ -18,6 +18,9 @@ export class OrderDetail {
 
   @Column('decimal', { precision: 10, scale: 2 })
   price: number;
+  
+  @Column('int')
+  quantity: number;
 
   @OneToOne(() => Order, (order) => order.orderDetail)
   @JoinColumn({name: 'order_id'})

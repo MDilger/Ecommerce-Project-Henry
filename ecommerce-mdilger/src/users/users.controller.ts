@@ -5,15 +5,19 @@ import { User } from './entities/users.entity';
 import { RolesGuard } from 'src/auth/roles.guard';
 import { Roles } from '../decorators/roles.decorator';
 import { Role } from 'src/roles/roles.enum';
+import { ApiBearerAuth, ApiQuery } from '@nestjs/swagger';
 
 
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
   
+  @ApiBearerAuth()
   @Get()
   @Roles(Role.Admin) 
   @UseGuards(AuthGuard, RolesGuard)
+  @ApiQuery({ name: 'page', required: false, type: Number, example: 1 })
+  @ApiQuery({ name: 'limit', required: false, type: Number, example: 5 })
   getUsers(@Query('page') page = '1', @Query('limit') limit = '5'): Promise<User[]> {
     return this.usersService.getUsers(+page, +limit);
   }

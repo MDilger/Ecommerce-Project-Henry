@@ -1,5 +1,6 @@
-import { Controller, Get, Post, Body, Param, ParseUUIDPipe } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, ParseUUIDPipe, Query } from '@nestjs/common';
 import { ProductsService } from './products.service';
+import { ApiQuery } from '@nestjs/swagger';
 
 @Controller('products')
 export class ProductsController {
@@ -18,8 +19,10 @@ export class ProductsController {
 // create(@Body() dto: CreateProductDto) {
 //   return this.productsService.createProduct(dto);
 // }
+@ApiQuery({ name: 'page', required: false, type: Number, example: 1 })
+@ApiQuery({ name: 'limit', required: false, type: Number, example: 5 })
 @Post('seeder')
-  seedProducts() {
-    return this.productsService.seedProducts();
+  seedProducts(@Query('page') page = 1, @Query('limit') limit = 5) {
+    return this.productsService.seedProducts(+page, +limit);
   }
 }

@@ -7,7 +7,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   
   const swaggerDoc= new DocumentBuilder()
-  .setTitle('BACKEND').setVersion('1.0.0')
+  .setTitle('BACKEND Ecommerce-MDilger').setVersion('1.0.0')
   .setDescription("Esta es la api del proyecto m4")
   .addBearerAuth()
   .build()
