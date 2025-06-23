@@ -82,57 +82,6 @@ async addOrder(userId: string, products: Partial<Product>[]): Promise<Order> {
   return fullOrder;
 }
 
-
-//   async addOrder(userId: string, products: Partial<Product>[]): Promise<Order> {
-//       // try {
-//   const user = await this.userRepo.findOne({ where: { id: userId } });
-//   if (!user) throw new NotFoundException('Usuario no encontrado');
-
-//   const productIds = products.map(p => p.id);
-//   const productEntities = await this.productRepo.find({
-//     where: productIds.map(id => ({ id })),
-//   });
-
-//   const availableProducts = productEntities.filter(p => p.stock > 0);
-//   if (availableProducts.length === 0) {
-//     throw new NotFoundException('No hay productos disponibles');
-//   }
-
-//   const total = parseFloat(availableProducts.reduce((sum, prod) => sum + Number(prod.price), 0).toFixed(2)
-// );
-
-//   for (const product of availableProducts) {
-//     product.stock -= 1;
-    
-//     // console.log('Guardando producto con nuevo stock:', product.id, product.stock);
-//     await this.productRepo.save(product);
-//     // const updated = await this.productRepo.findOne({ where: { id: product.id } });
-   
-//     // console.log('Producto después de guardar:', updated);
-//   }
-
-//   const detail = this.detailRepo.create({
-//     price: total,
-//     products: availableProducts,
-//   });
-//   await this.detailRepo.save(detail);
-
-//   const today = new Date();
-//   const order = this.orderRepo.create({ user, orderDetail: detail, date: today });
-//   await this.orderRepo.save(order);
-
-//   const fullOrder = await this.orderRepo.findOne({
-//     where: { id: order.id },
-//     relations: ['user', 'orderDetail', 'orderDetail.products'],
-//   });
-
-//   return fullOrder!;
-// // }
-//  catch (error) {
-//     console.error('Error en addOrder:', error);
-//     throw new InternalServerErrorException('Error al crear la orden');
-//   }
-
 async getOrder(orderId: string, user: { id: string; isAdmin: boolean }) {
   const order: Order |null = await this.orderRepo.findOne({
     where: {id: orderId},

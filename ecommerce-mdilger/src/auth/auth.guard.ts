@@ -35,8 +35,8 @@ export class AuthGuard implements CanActivate {
    
     user.exp = new Date(user.exp*1000);
     user.iat = new Date(user.iat*1000);
-     request.user = user;
-console.log(user);
+    request.user = user;
+      console.log(user);
     return true;
     } catch (error) {
       console.log(error);
